@@ -156,6 +156,39 @@
     if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
   }));
 
+  /* ---------- 유튜브 영상 넣기: 유튜브 주소만 있는 줄 → 페이지 안 재생 화면 ---------- */
+  const ytInfo = url => {
+    try {
+      const u = new URL(url, location.href), h = u.hostname.replace(/^(www|m)\./, '');
+      let id = null, short = false;
+      if (h === 'youtu.be') id = u.pathname.split('/')[1];
+      else if (/^youtube(-nocookie)?\.com$/.test(h)) {
+        const m = u.pathname.match(/^\/(shorts|live|embed)\/([\w-]{11})/);
+        id = u.searchParams.get('v') || (m && m[2]);
+        short = !!(m && m[1] === 'shorts');
+      }
+      if (!id || !/^[\w-]{11}$/.test(id)) return null;
+      const t = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(\d+)s?$/);
+      const start = t ? (+(t[1] || 0)) * 3600 + (+(t[2] || 0)) * 60 + (+t[3]) : 0;
+      return { id, short, start };
+    } catch (e) { return null; }
+  };
+  const ytBox = (info, title) => {
+    const box = document.createElement('div');
+    box.className = 'video' + (info.short ? ' video--short' : '');
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${info.id}${info.start ? '?start=' + info.start : ''}`;
+    f.title = title || 'YouTube 영상';
+    f.loading = 'lazy';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    return box;
+  };
+  // 글 맨 위 'link:' 칸이 유튜브 주소일 때
+  $$('[data-video]').forEach(el => { const info = ytInfo(el.dataset.video); if (info) el.replaceWith(ytBox(info, el.dataset.title)); else el.remove(); });
+
   /* ---------- 마크다운 글 그리기 (marked 라이브러리) ---------- */
   if (window.marked) {
     $$('[data-md]').forEach(box => {
@@ -165,6 +198,13 @@
       out.className = 'md__out';
       out.innerHTML = marked.parse(src.textContent, { gfm: true, breaks: true });
       $$('a[href^="http"]', out).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      // 본문에서 유튜브 주소만 단독으로 쓴 줄은 영상으로 바꿈 (문장 속 링크는 그대로)
+      $$('p', out).forEach(p => {
+        const a = p.children.length === 1 && p.firstElementChild.tagName === 'A' ? p.firstElementChild : null;
+        if (!a || p.textContent.trim() !== a.textContent.trim()) return;
+        const info = ytInfo(a.href);
+        if (info) p.replaceWith(ytBox(info));
+      });
       // 표 모양 지정: 표 바로 위 줄에 <!-- 표: 세로 --> 처럼 씀 (가로·세로·모두·없음)
       const TABLE_STYLE = { '가로': 'row', '세로': 'col', '모두': 'both', '없음': 'plain', row: 'row', col: 'col', both: 'both', plain: 'plain' };
       const walker = document.createTreeWalker(out, NodeFilter.SHOW_COMMENT);

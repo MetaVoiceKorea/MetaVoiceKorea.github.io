@@ -1038,3 +1038,9 @@ html { scroll-padding-top: 140px; }
   .blist__title b { white-space: normal; }
   .blist time { text-align: left; font-size: 12px; }
 }
+
+/* ---------- 유튜브 영상 (글 안에서 바로 재생) ---------- */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.4em 0; background: #000; overflow: hidden; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video--short { width: min(360px, 100%); aspect-ratio: 9 / 16; margin-inline: auto; }
+.post__head + .video { margin-top: 0; }
