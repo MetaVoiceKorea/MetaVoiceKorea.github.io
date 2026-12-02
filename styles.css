@@ -429,8 +429,8 @@ h3 { font-size: 22px; }
 .to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
 
 /* ---------- 스크롤 등장 ---------- */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 100ms); }
-.reveal.is-in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 100ms); }
+.js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1080px) {
@@ -509,7 +509,7 @@ h3 { font-size: 22px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal, .rise { opacity: 1; transform: none; }
+  .reveal, .js .reveal, .rise { opacity: 1; transform: none; }
   .acc__body { opacity: 1; max-height: none; }
   html { scroll-behavior: auto; }
 }

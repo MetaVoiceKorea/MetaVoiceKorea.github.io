@@ -1,5 +1,6 @@
 /* 메타보이스 랜딩 페이지 동작 */
 (() => {
+  document.documentElement.classList.add('js'); // JS가 동작할 때만 스크롤 등장 효과용으로 숨김
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
