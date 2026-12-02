@@ -30,7 +30,8 @@
     const obs = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) local.forEach(a => a.classList.toggle('is-current', a.hash === '#' + e.target.id));
     }), { rootMargin: '-40% 0px -55% 0px' });
-    local.forEach(a => { const t = $(a.hash); if (t) obs.observe(t); });
+    // 같은 페이지 안의 구역(#...)만 따라가며 표시 (게시판처럼 다른 페이지로 가는 탭은 제외)
+    local.forEach(a => { const t = a.hash && a.pathname === location.pathname ? $(a.hash) : null; if (t) obs.observe(t); });
   }
 
   /* ---------- 숫자 카운트업 ---------- */
@@ -190,14 +191,30 @@
     });
   }
 
-  /* ---------- 게시판: 더 보기 ---------- */
-  $$('.board__toggle').forEach(b => {
-    const label = b.textContent;
-    b.addEventListener('click', () => {
-      const on = b.closest('.board').classList.toggle('is-expanded');
-      b.setAttribute('aria-expanded', on);
-      b.textContent = on ? '접기' : label;
+  /* ---------- 게시판 목록: 종류 선택 + 쪽 나누기 (10개씩) ---------- */
+  $$('.blist[data-per]').forEach(list => {
+    const sec = list.closest('section'), pager = $('.pager', sec), count = $('.blist__count', sec);
+    const per = +list.dataset.per, all = $$('li[data-type]', list), chips = $$('.blist__filter button', sec);
+    let type = '', pageNo = 1;
+    const draw = () => {
+      const rows = all.filter(li => !type || li.dataset.type === type);
+      const pages = Math.max(1, Math.ceil(rows.length / per));
+      pageNo = Math.min(pageNo, pages);
+      all.forEach(li => { li.hidden = true; });
+      rows.slice((pageNo - 1) * per, pageNo * per).forEach(li => { li.hidden = false; });
+      if (count) count.textContent = rows.length;
+      pager.innerHTML = pages < 2 ? '' : Array.from({ length: pages }, (_, i) =>
+        `<button type="button" data-p="${i + 1}"${i + 1 === pageNo ? ' class="is-current" aria-current="page"' : ''}>${i + 1}</button>`).join('');
+    };
+    pager.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      pageNo = +b.dataset.p; draw(); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
+    chips.forEach(b => b.addEventListener('click', () => {
+      chips.forEach(o => o.classList.toggle('is-active', o === b));
+      type = b.dataset.type; pageNo = 1; draw();
+    }));
+    draw();
   });
 
   /* ---------- 팝업 공지: 공지사항 중 popup: true 인 글 (오늘 하루 보지 않기) ---------- */
