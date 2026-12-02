@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>[보도자료] 보도자료 제목을 여기에 씁니다 (예시) | 메타보이스</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="../styles.css?v=3" />
+  <link rel="stylesheet" href="../styles.css?v=4" />
 </head>
 <body data-page="news">
   <!-- 이 파일은 _build/build.py 로 만들어집니다. 내용 수정은 _build 폴더에서 하세요. -->
@@ -22,7 +22,7 @@
         </div>
         <div class="nav__group" data-page="services">
           <a href="../services.html" class="nav__top">사업 영역</a>
-          <div class="nav__sub"><a href="../services.html#research">조사 서비스</a><a href="../services.html#ax">AX 솔루션</a><a href="../services.html#process">진행 방식</a></div>
+          <div class="nav__sub"><a href="../services.html#research">조사 서비스</a><a href="../services.html#ax">AX 솔루션</a></div>
         </div>
         <div class="nav__group" data-page="clients">
           <a href="../clients.html" class="nav__top">고객과 네트워크</a>
@@ -72,6 +72,39 @@
 | 반대 | 38.4% |
 | 모름 · 무응답 | 9.5% |
 
+표 위에 `<!-- 표: 세로 -->`를 쓰면 왼쪽 칸이 강조됩니다.
+
+<!-- 표: 세로 -->
+| 항목 | 내용 |
+|---|---|
+| 조사 대상 | 전국 만 18세 이상 남녀 |
+| 표본 크기 | 1,000명 |
+| 조사 방법 | 무선 전화면접 |
+
+`<!-- 표: 모두 -->`를 쓰면 첫 줄과 왼쪽 칸이 모두 강조됩니다.
+
+<!-- 표: 모두 -->
+| 구분 | 찬성 | 반대 | 모름 · 무응답 |
+|---|---:|---:|---:|
+| 남성 | 51.2% | 40.3% | 8.5% |
+| 여성 | 53.0% | 36.5% | 10.5% |
+
+`<!-- 표: 없음 -->`을 쓰면 강조선 없는 표가 됩니다.
+
+<!-- 표: 없음 -->
+| 연령 | 찬성 | 반대 |
+|---|---:|---:|
+| 20대 | 48.0% | 41.2% |
+| 30대 | 50.3% | 40.1% |
+
+칸 사이 얇은 세로줄은 기본으로 들어갑니다. `<!-- 표: 가로, 세로줄 없음 -->`처럼 쓰면 세로줄을 뺄 수 있습니다.
+
+<!-- 표: 가로, 세로줄 없음 -->
+| 지역 | 찬성 | 반대 |
+|---|---:|---:|
+| 수도권 | 52.4% | 38.0% |
+| 비수도권 | 51.7% | 38.9% |
+
 - 글머리 기호 목록
   - 들여쓴 하위 목록
 - [x] 체크된 항목
@@ -95,6 +128,39 @@
 | 찬성 | 52.1% |
 | 반대 | 38.4% |
 | 모름 · 무응답 | 9.5% |
+
+표 위에 `&lt;!-- 표: 세로 --&gt;`를 쓰면 왼쪽 칸이 강조됩니다.
+
+&lt;!-- 표: 세로 --&gt;
+| 항목 | 내용 |
+|---|---|
+| 조사 대상 | 전국 만 18세 이상 남녀 |
+| 표본 크기 | 1,000명 |
+| 조사 방법 | 무선 전화면접 |
+
+`&lt;!-- 표: 모두 --&gt;`를 쓰면 첫 줄과 왼쪽 칸이 모두 강조됩니다.
+
+&lt;!-- 표: 모두 --&gt;
+| 구분 | 찬성 | 반대 | 모름 · 무응답 |
+|---|---:|---:|---:|
+| 남성 | 51.2% | 40.3% | 8.5% |
+| 여성 | 53.0% | 36.5% | 10.5% |
+
+`&lt;!-- 표: 없음 --&gt;`을 쓰면 강조선 없는 표가 됩니다.
+
+&lt;!-- 표: 없음 --&gt;
+| 연령 | 찬성 | 반대 |
+|---|---:|---:|
+| 20대 | 48.0% | 41.2% |
+| 30대 | 50.3% | 40.1% |
+
+칸 사이 얇은 세로줄은 기본으로 들어갑니다. `&lt;!-- 표: 가로, 세로줄 없음 --&gt;`처럼 쓰면 세로줄을 뺄 수 있습니다.
+
+&lt;!-- 표: 가로, 세로줄 없음 --&gt;
+| 지역 | 찬성 | 반대 |
+|---|---:|---:|
+| 수도권 | 52.4% | 38.0% |
+| 비수도권 | 51.7% | 38.9% |
 
 - 글머리 기호 목록
   - 들여쓴 하위 목록
@@ -139,7 +205,7 @@
         <p class="footer__slogan">AX 시대, 그래서 더 중요한 사람의 목소리</p>
       </div>
       <div><h5>회사소개</h5><ul><li><a href="../about.html#greeting">인사말 · 비전</a></li><li><a href="../about.html#overview">회사 개요</a></li><li><a href="../about.html#why">특장점</a></li><li><a href="../about.html#lab">부설 AI여론조사연구소</a></li><li><a href="../about.html#history">연혁</a></li></ul></div>
-      <div><h5>사업 영역</h5><ul><li><a href="../services.html#research">조사 서비스</a></li><li><a href="../services.html#ax">AX 솔루션</a></li><li><a href="../services.html#process">진행 방식</a></li></ul></div>
+      <div><h5>사업 영역</h5><ul><li><a href="../services.html#research">조사 서비스</a></li><li><a href="../services.html#ax">AX 솔루션</a></li></ul></div>
       <div><h5>고객과 네트워크</h5><ul><li><a href="../clients.html#clients">주요 고객</a></li><li><a href="../clients.html#network">협력 네트워크</a></li></ul></div>
       <div><h5>주요 소식</h5><ul><li><a href="../news.html#notice">공지사항</a></li><li><a href="../news.html#press">보도자료</a></li><li><a href="../news.html#column">칼럼 · 방송</a></li><li><a href="../news.html#media">언론 보도</a></li></ul></div>
       <div><h5>고객지원</h5><ul><li><a href="../support.html#panel">패널 참여</a></li><li><a href="../support.html#solution">솔루션 바로가기</a></li><li><a href="../support.html#faq">자주 묻는 질문</a></li><li><a href="../support.html#contact">조사 상담 문의</a></li></ul></div>
@@ -154,6 +220,6 @@
 
   <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="../script.js?v=3"></script>
+  <script src="../script.js?v=4"></script>
 </body>
 </html>

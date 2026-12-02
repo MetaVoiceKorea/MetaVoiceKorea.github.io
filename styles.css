@@ -428,7 +428,14 @@ h3 { font-size: 22px; }
 
 /* ---------- Process ---------- */
 .process { background: var(--soft); }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.flow { display: none; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.flow.is-active { display: grid; }
+.proc__tabs { justify-content: center; }
+.flow.is-active li { animation: paneIn .45s var(--ease) both; }
+.flow.is-active li:nth-child(2) { animation-delay: .05s; }
+.flow.is-active li:nth-child(3) { animation-delay: .1s; }
+.flow.is-active li:nth-child(4) { animation-delay: .15s; }
+.flow.is-active li:nth-child(5) { animation-delay: .2s; }
 .flow li {
   position: relative; background: #fff; padding: 36px 42px 36px 46px; min-height: 220px;
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
@@ -548,6 +555,7 @@ h3 { font-size: 22px; }
   .acc__title { margin-top: 12px; }
   .acc__body { min-width: 0; }
   .flow { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .flow li, .flow li:first-child { clip-path: none; border-radius: 4px; padding: 30px 26px; min-height: 0; }
   .cta__bars { right: -20%; opacity: .7; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -934,9 +942,22 @@ html { scroll-padding-top: 140px; }
 .md__out img { height: auto; margin: 1.2em 0; }
 .md__out del { color: #a59cad; }
 .md__table { overflow-x: auto; }
-.md__out table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 2px solid var(--ink); }
+.md__out table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 1px solid var(--line); }
 .md__out th, .md__out td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 .md__out th { background: var(--soft); font-weight: 700; color: var(--ink); }
+/* 칸 사이 얇은 세로줄 (기본으로 표시, '세로줄 없음'이면 숨김) */
+.md__out th + th, .md__out td + td { border-left: 1px solid var(--line); }
+.md__out .tbl--novline th + th, .md__out .tbl--novline td + td { border-left: 0; }
+/* 표 모양: 가로 강조 (기본) — 첫 행과 둘째 행 사이 굵은 선 */
+.md__out table:not(.tbl--col):not(.tbl--plain) th { border-bottom: 2px solid var(--ink); }
+/* 표 모양: 세로 강조 — 첫 열과 둘째 열 사이 굵은 선 */
+.md__out .tbl--col td:first-child, .md__out .tbl--col th:first-child { background: var(--soft); font-weight: 700; color: var(--ink); white-space: nowrap; border-right: 2px solid var(--ink); }
+.md__out .tbl--col th:not(:first-child) { background: none; }
+/* 표 모양: 모두 강조 — 첫 행 · 첫 열 뒤에 굵은 선 */
+.md__out .tbl--both td:first-child, .md__out .tbl--both th:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; border-right: 2px solid var(--ink); }
+.md__out .tbl--both td:first-child { background: var(--soft); }
+/* 표 모양: 강조선 없음 */
+.md__out .tbl--plain th { background: none; }
 .md--sm .md__out { font-size: 14.5px; line-height: 1.7; }
 .md--sm .md__out ul { padding-left: 1.1em; }
 

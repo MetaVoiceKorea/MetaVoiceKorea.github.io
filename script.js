@@ -134,6 +134,13 @@
     yLists.forEach(l => l.classList.toggle('is-active', l.dataset.y === t.dataset.y));
   }));
 
+  /* ---------- 진행 방식: 정량 / 정성 탭 ---------- */
+  const pTabs = $$('.proc__tabs button'), pFlows = $$('.flow[data-p]');
+  pTabs.forEach(t => t.addEventListener('click', () => {
+    pTabs.forEach(o => { const on = o === t; o.classList.toggle('is-active', on); o.setAttribute('aria-selected', on); });
+    pFlows.forEach(f => f.classList.toggle('is-active', f.dataset.p === t.dataset.p));
+  }));
+
   /* ---------- 고객 로고 클라우드: 분야 선택 ---------- */
   const cats = $$('.cloud__filter button'), logos = $$('.cloud__logos .cl');
   cats.forEach(b => b.addEventListener('click', () => {
@@ -157,6 +164,26 @@
       out.className = 'md__out';
       out.innerHTML = marked.parse(src.textContent, { gfm: true, breaks: true });
       $$('a[href^="http"]', out).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      // 표 모양 지정: 표 바로 위 줄에 <!-- 표: 세로 --> 처럼 씀 (가로·세로·모두·없음)
+      const TABLE_STYLE = { '가로': 'row', '세로': 'col', '모두': 'both', '없음': 'plain', row: 'row', col: 'col', both: 'both', plain: 'plain' };
+      const walker = document.createTreeWalker(out, NodeFilter.SHOW_COMMENT);
+      const marks = [];
+      while (walker.nextNode()) marks.push(walker.currentNode);
+      marks.forEach(c => {
+        // 예: <!-- 표: 세로 -->, <!-- 표: 가로, 세로줄 없음 -->, <!-- 표: 세로줄 없음 -->
+        const m = c.nodeValue.trim().match(/^(?:표|table)\s*:\s*(.+)$/i);
+        if (!m) return;
+        const cls = [];
+        m[1].split(/[,，]/).map(s => s.replace(/\s+/g, '').toLowerCase()).forEach(k => {
+          if (TABLE_STYLE[k]) cls.push('tbl--' + TABLE_STYLE[k]);
+          else if (k === '세로줄없음' || k === 'novline') cls.push('tbl--novline');
+        });
+        if (!cls.length) return;
+        let el = c.nextSibling;
+        while (el && el.nodeType !== 1) el = el.nextSibling;
+        const t = el && (el.tagName === 'TABLE' ? el : el.querySelector && el.querySelector('table'));
+        if (t) t.classList.add(...cls);
+      });
       $$('table', out).forEach(t => { const w = document.createElement('div'); w.className = 'md__table'; t.replaceWith(w); w.appendChild(t); });
       box.appendChild(out);
       box.classList.add('is-rendered');
