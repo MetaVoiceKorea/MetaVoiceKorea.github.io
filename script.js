@@ -260,13 +260,14 @@
   /* ---------- 팝업 공지: 공지사항 중 popup: true 인 글 (오늘 하루 보지 않기) ---------- */
   const pop = $('#popup');
   if (pop) {
-    const today = new Date().toISOString().slice(0, 10);
+    // '보지 않기'를 누른 때부터 24시간 동안 숨김 (만료 시각을 저장. 배포·새로고침과 무관)
+    const DAY = 24 * 60 * 60 * 1000, key = b => 'mv-pop-' + b.dataset.pop;
     const all = $$('.popup__box', pop);
-    all.forEach(b => { if (store.get('mv-pop-' + b.dataset.pop) === today) b.hidden = true; });
+    all.forEach(b => { const until = Number(store.get(key(b))); if (until && Date.now() < until) b.hidden = true; });
     const open = () => all.filter(b => !b.hidden);
     if (open().length) setTimeout(() => { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('is-open')); }, 600);
     const closeBox = b => {
-      if ($('.pop-today', b).checked) store.set('mv-pop-' + b.dataset.pop, today);
+      if ($('.pop-today', b).checked) store.set(key(b), String(Date.now() + DAY));
       b.hidden = true;
       if (!open().length) { pop.classList.remove('is-open'); setTimeout(() => { pop.hidden = true; }, 300); }
     };
